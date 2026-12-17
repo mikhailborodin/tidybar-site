@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bce2ff">
+  <title>TidyBar — порядок в строке меню Mac</title>
+  <meta name="description" content="Скрывайте лишние значки в строке меню Mac, находите их по имени и переключайте профили автоматически. Скачать TidyBar для macOS 27 на Apple Silicon.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icon.png" width="54" height="54" alt="">TidyBar</div>
+    <nav aria-label="О приложении">
+      <button data-dialog="features">Возможности</button>
+      <button data-dialog="install">Установка</button>
+      <button data-dialog="faq">FAQ</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Порядок в<br>строке меню<span>.</span></h1>
+    <p>Спрячьте лишние значки на Mac и возвращайте их одним кликом.</p>
+    <a class="download" href="TidyBar-0.3.1.zip" download>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.1 0c.2 1.6-.6 3.2-1.5 4.2-1 1.1-2.4 1.9-4 1.8-.2-1.5.6-3 1.5-4C14.1.9 15.7.1 17.1 0ZM21 8.1c-3.7 2.3-3.6 7.2.7 9.1-.5 1.6-1.3 3-2.3 4.4-1 1.4-2 2.4-3.5 2.4-1.3 0-2.3-.9-4.1-.9s-2.8.9-4.1.9c-1.5 0-2.6-1.3-3.6-2.7C1 17 0 10.7 3.5 7.6c1.3-1.2 2.6-1.6 4.2-1.6 1.5 0 3.1 1 4.2 1 1 0 3-1.2 4.7-1.1 1.9.1 3.4.8 4.4 2.2Z"/></svg>
+      Скачать для macOS
+    </a>
+    <small>Версия 0.3.1 · macOS 27 · Apple Silicon</small>
+  </main>
+  <footer>© TidyBar <a href="TidyBar-source.zip" download>Исходный код ↗</a></footer>
+
+  <dialog id="features" aria-labelledby="features-title">
+    <h2 id="features-title">Возможности</h2>
+    <h3>Значки по запросу</h3>
+    <p>Оставьте на виду только нужные приложения. Нажмите на значок TidyBar, чтобы увидеть остальные из группы «По запросу». Через 5, 8, 15 или 30 секунд они снова скроются.</p>
+    <h3>Поиск по имени</h3>
+    <p>Нажмите ⌥⌘K и начните вводить название приложения, чтобы открыть его меню прямо из панели поиска.</p>
+    <h3>Профили</h3>
+    <p>Сохраните разные наборы значков для ноутбука и внешнего монитора. TidyBar может менять профиль и при переходе в другое приложение.</p>
+  </dialog>
+  <dialog id="install" aria-labelledby="install-title">
+    <h2 id="install-title">Установка</h2>
+    <p>Для Mac с чипом Apple Silicon и macOS 27. Сборка подписана Developer ID и прошла нотарификацию Apple. Интерфейс на английском языке.</p>
+    <ol>
+      <li>Распакуйте ZIP и перенесите TidyBar в «Программы» (/Applications). В подпапке скрытие значков не работает.</li>
+      <li>Откройте TidyBar. В системных настройках выберите «Конфиденциальность и безопасность» → «Универсальный доступ» и разрешите доступ для TidyBar.</li>
+      <li>Закройте другие утилиты для скрытия значков. Распределите приложения по группам и включите скрытие в TidyBar.</li>
+    </ol>
+  </dialog>
+  <dialog id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Частые вопросы</h2>
+    <h3>Зачем нужен универсальный доступ?</h3>
+    <p>Чтобы находить значки и открывать меню приложений. Разрешение на запись экрана не требуется.</p>
+    <h3>Как вернуть все значки?</h3>
+    <p>По умолчанию ⌥⌘Esc показывает все значки и отключает скрытие. Перед звонком или записью лучше показать всё, так как скрытие может затронуть системную кнопку камеры и микрофона.</p>
+    <h3>Сколько стоит TidyBar?</h3>
+    <p>Приложение бесплатное. Исходный код доступен по лицензии GPL-3.0. В основе механизма скрытия лежит код Ice, Barometer и Thaw.</p>
+  </dialog>
+  <script>
+    for (const button of document.querySelectorAll('[data-dialog]')) {
+      const dialog = document.getElementById(button.dataset.dialog)
+      const close = document.createElement('button')
+      close.textContent = '×'
+      close.setAttribute('aria-label', 'Закрыть')
+      dialog.prepend(close)
+      button.onclick = () => dialog.showModal()
+      close.onclick = () => dialog.close()
+      dialog.onclick = event => {
+        if (event.target === dialog && !dialog.matches(':hover')) dialog.close()
+      }
+    }
+  </script>
+</body>
+</html>
